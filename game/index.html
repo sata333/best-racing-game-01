@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Dusk GP — Sunset Serpent Circuit</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-shell">
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud-left">
+    <div id="hud-lap">LAP 1/3</div>
+    <div id="hud-time">TIME 0:00.0</div>
+    <div id="hud-last">LAST --:--.-</div>
+    <div id="hud-best">BEST --:--.-</div>
+    <div id="hud-checkpoint">CHECKPOINT 0/3</div>
+  </div>
+
+  <div id="hud-title">NEON DUSK GP<span>SUNSET SERPENT CIRCUIT</span></div>
+
+  <div id="hud-right">
+    <div id="hud-pos">6<span id="hud-pos-total">/6</span></div>
+    <div id="hud-pos-label">POSITION</div>
+  </div>
+
+  <div id="hud-speed">
+    <span id="speed-value">0</span><span id="speed-unit">km/h</span>
+    <div id="speed-bar"><div id="speed-bar-fill"></div></div>
+  </div>
+
+  <canvas id="minimap" width="200" height="148"></canvas>
+  <div id="minimap-label">TRACK MAP</div>
+
+  <div id="message"></div>
+  <div id="submessage"></div>
+
+  <div id="results" class="hidden">
+    <div id="results-title">RACE RESULTS</div>
+    <div id="results-rows"></div>
+    <div id="results-hint">Press ENTER or tap to race again</div>
+  </div>
+
+  <div id="touch-controls">
+    <div class="touch-cluster" id="touch-left-cluster">
+      <button class="touch-btn" id="btn-left">&#9664;</button>
+      <button class="touch-btn" id="btn-right">&#9654;</button>
+    </div>
+    <div class="touch-cluster" id="touch-right-cluster">
+      <button class="touch-btn" id="btn-brake">BRK</button>
+      <button class="touch-btn" id="btn-drift">DRIFT</button>
+      <button class="touch-btn" id="btn-gas">GAS</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/track.js"></script>
+<script src="js/car.js"></script>
+<script src="js/opponents.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
