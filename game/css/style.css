@@ -1,0 +1,295 @@
+/* Neon Dusk GP — dusk-neon interface styling. The HUD floats over the
+   canvas edges so the road itself stays clear. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #12081f;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f4ecff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- left stack: lap and timing ---- */
+#hud-left {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 10px 14px;
+  background: rgba(16, 6, 32, 0.62);
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+  pointer-events: none;
+}
+
+#hud-lap {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #00e5ff;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-time, #hud-last, #hud-best, #hud-checkpoint {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-top: 3px;
+  color: #e8dcff;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-checkpoint { color: #ffb347; }
+
+/* ---- centre title ---- */
+#hud-title {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #ff5da2;
+  text-shadow: 0 0 14px rgba(255, 45, 150, 0.75);
+  pointer-events: none;
+}
+
+#hud-title span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #cdbcf5;
+  text-shadow: none;
+  margin-top: 2px;
+}
+
+/* ---- right stack: position ---- */
+#hud-right {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 8px 16px 10px;
+  text-align: center;
+  background: rgba(16, 6, 32, 0.62);
+  border: 1px solid rgba(255, 93, 162, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(255, 45, 150, 0.18);
+  pointer-events: none;
+}
+
+#hud-pos {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffd166;
+  text-shadow: 0 0 14px rgba(255, 209, 102, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-pos-total { font-size: 22px; color: #e8dcff; }
+
+#hud-pos-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #cdbcf5;
+  margin-top: 3px;
+}
+
+/* ---- speed, bottom right ---- */
+#hud-speed {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  text-align: right;
+  pointer-events: none;
+}
+
+#speed-value {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 0.95;
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+#speed-unit {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-left: 6px;
+}
+
+#speed-bar {
+  width: 210px;
+  height: 8px;
+  margin-top: 6px;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#speed-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00e5ff, #ff5da2);
+  border-radius: 4px;
+}
+
+/* ---- minimap, bottom left ---- */
+#minimap {
+  position: absolute;
+  left: 16px;
+  bottom: 30px;
+  background: rgba(16, 6, 32, 0.62);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+#minimap-label {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  width: 200px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #9d8bd0;
+  pointer-events: none;
+}
+
+/* ---- centre messages ---- */
+#message {
+  position: absolute;
+  top: 34%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 92px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #ffffff;
+  text-shadow: 0 0 26px rgba(255, 45, 150, 0.9), 0 4px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+#submessage {
+  position: absolute;
+  top: calc(34% + 108px);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffd166;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* ---- results panel ---- */
+#results {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 430px;
+  padding: 22px 28px 18px;
+  background: rgba(14, 5, 30, 0.88);
+  border: 2px solid rgba(0, 229, 255, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 0 34px rgba(0, 229, 255, 0.3);
+}
+
+#results.hidden { display: none; }
+
+#results-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ffd166;
+  text-shadow: 0 0 14px rgba(255, 209, 102, 0.6);
+  margin-bottom: 12px;
+}
+
+.results-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 8px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-row .pos { width: 30px; color: #00e5ff; font-weight: 800; }
+.results-row .dot { width: 14px; height: 14px; border-radius: 3px; align-self: center; }
+.results-row .name { flex: 1; letter-spacing: 1px; }
+.results-row .time { color: #cdbcf5; }
+.results-row.you { background: rgba(0, 229, 255, 0.16); outline: 1px solid rgba(0, 229, 255, 0.5); }
+
+#results-hint {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #9d8bd0;
+}
+
+/* ---- touch controls (coarse pointers only) ---- */
+#touch-controls { display: none; }
+
+@media (pointer: coarse) {
+  #touch-controls {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 190px;
+    justify-content: space-between;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  .touch-cluster { display: flex; gap: 10px; pointer-events: auto; }
+  .touch-btn {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 229, 255, 0.6);
+    background: rgba(16, 6, 32, 0.55);
+    color: #f4ecff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    touch-action: none;
+  }
+  .touch-btn.active { background: rgba(0, 229, 255, 0.4); }
+}
